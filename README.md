@@ -1,2 +1,2 @@
 # sistem-informasi-kp
-Sistem Informasi Kerja Profesi (KP): API Laravel/postman, web jQuery, dan aplikasi Android
+Sistem Informasi Kerja Profesi (KP): API php/postman, web jQuery, dan aplikasi Android
