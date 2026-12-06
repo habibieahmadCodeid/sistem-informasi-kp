@@ -8,8 +8,11 @@ require_once __DIR__ . '/models/Mahasiswa.php';
 require_once __DIR__ . '/models/PembimbingKerja.php';
 require_once __DIR__ . '/models/PelaksanaanKP.php';
 require_once __DIR__ . '/models/CatatanBimbingan.php';
+require_once __DIR__ . '/models/Tugas.php';
+require_once __DIR__ . '/models/PerkembanganTugas.php';
 require_once __DIR__ . '/controllers/PelaksanaanKPController.php';
 require_once __DIR__ . '/controllers/BimbinganController.php';
+require_once __DIR__ . '/controllers/TugasController.php';
 
 /** Autentikasi untuk endpoint yang menentukan satu atau beberapa peran. */
 function identityContext($allowedRoles)
@@ -55,6 +58,24 @@ function bimbinganContext()
         'controller' => $controller,
         'identity' => $auth['identity'],
         'idPembimbing' => $auth['idPengguna'],
+    ];
+}
+
+function tugasContext($allowedRoles)
+{
+    $auth = identityContext($allowedRoles);
+
+    try {
+        $controller = new TugasController(Database::connect(), $auth['role'], $auth['idPengguna']);
+    } catch (Throwable $exception) {
+        Response::json(false, 'Koneksi database gagal.', null, 500);
+    }
+
+    return [
+        'controller' => $controller,
+        'identity' => $auth['identity'],
+        'role' => $auth['role'],
+        'idPengguna' => $auth['idPengguna'],
     ];
 }
 
