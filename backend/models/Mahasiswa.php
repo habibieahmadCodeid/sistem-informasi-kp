@@ -3,10 +3,12 @@
 class Mahasiswa
 {
     private $db;
+    private $idMahasiswa;
 
-    public function __construct(PDO $db)
+    public function __construct(PDO $db, $idMahasiswa = null)
     {
         $this->db = $db;
+        $this->idMahasiswa = $idMahasiswa === null ? null : (int) $idMahasiswa;
     }
 
     public function getDaftarByInstansi($idInstansi)
@@ -48,6 +50,20 @@ class Mahasiswa
         $statement->execute();
 
         return $statement->fetchColumn() !== false;
+    }
+
+    public function terimaNotifikasi($pesanPerbaikan)
+    {
+        if ($this->idMahasiswa === null || $this->idMahasiswa < 1 || !is_string($pesanPerbaikan) || trim($pesanPerbaikan) === '') {
+            return false;
+        }
+
+        $sql = 'INSERT INTO notifikasi (id_mahasiswa, pesan) VALUES (:id_mahasiswa, :pesan)';
+        $statement = $this->db->prepare($sql);
+        $statement->bindValue(':id_mahasiswa', $this->idMahasiswa, PDO::PARAM_INT);
+        $statement->bindValue(':pesan', $pesanPerbaikan);
+
+        return $statement->execute();
     }
 
     public function cariById($idMahasiswa)
