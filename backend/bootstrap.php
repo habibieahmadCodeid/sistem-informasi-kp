@@ -7,11 +7,25 @@ require_once __DIR__ . '/config/Database.php';
 require_once __DIR__ . '/models/Mahasiswa.php';
 require_once __DIR__ . '/models/PembimbingKerja.php';
 require_once __DIR__ . '/models/PelaksanaanKP.php';
+require_once __DIR__ . '/models/CatatanBimbingan.php';
 require_once __DIR__ . '/controllers/PelaksanaanKPController.php';
+require_once __DIR__ . '/controllers/BimbinganController.php';
+
+/** Autentikasi untuk endpoint yang menentukan satu atau beberapa peran. */
+function identityContext($allowedRoles)
+{
+    $identity = Token::requireIdentity($allowedRoles);
+    return [
+        'identity' => $identity,
+        'role' => Token::role($identity),
+        'idPengguna' => Token::idPengguna($identity),
+    ];
+}
 
 function pelaksanaanKPContext()
 {
-    $identity = Token::requireIdentity('instansi');
+    $auth = identityContext(['instansi']);
+    $identity = $auth['identity'];
 
     try {
         $controller = new PelaksanaanKPController(Database::connect(), $identity['idInstansi']);
@@ -22,6 +36,25 @@ function pelaksanaanKPContext()
     return [
         'controller' => $controller,
         'identity' => $identity,
+        'role' => $auth['role'],
+        'idPengguna' => $auth['idPengguna'],
+    ];
+}
+
+function bimbinganContext()
+{
+    $auth = identityContext(['pembimbing']);
+
+    try {
+        $controller = new BimbinganController(Database::connect(), $auth['idPengguna']);
+    } catch (Throwable $exception) {
+        Response::json(false, 'Koneksi database gagal.', null, 500);
+    }
+
+    return [
+        'controller' => $controller,
+        'identity' => $auth['identity'],
+        'idPembimbing' => $auth['idPengguna'],
     ];
 }
 

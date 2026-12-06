@@ -22,6 +22,34 @@ class Mahasiswa
         return array_map([$this, 'toApiData'], $statement->fetchAll());
     }
 
+    public function getDaftarByPembimbing($idPembimbing)
+    {
+        $sql = 'SELECT DISTINCT m.id_mahasiswa, m.nim, m.nama, m.program_studi
+                FROM mahasiswa m
+                INNER JOIN pelaksanaan_kp pk ON pk.id_mahasiswa = m.id_mahasiswa
+                WHERE pk.id_pembimbing = :id_pembimbing
+                ORDER BY m.nama';
+        $statement = $this->db->prepare($sql);
+        $statement->bindValue(':id_pembimbing', (int) $idPembimbing, PDO::PARAM_INT);
+        $statement->execute();
+
+        return array_map([$this, 'toApiData'], $statement->fetchAll());
+    }
+
+    public function terdaftarByPembimbing($idMahasiswa, $idPembimbing)
+    {
+        $sql = 'SELECT 1
+                FROM pelaksanaan_kp
+                WHERE id_mahasiswa = :id_mahasiswa AND id_pembimbing = :id_pembimbing
+                LIMIT 1';
+        $statement = $this->db->prepare($sql);
+        $statement->bindValue(':id_mahasiswa', (int) $idMahasiswa, PDO::PARAM_INT);
+        $statement->bindValue(':id_pembimbing', (int) $idPembimbing, PDO::PARAM_INT);
+        $statement->execute();
+
+        return $statement->fetchColumn() !== false;
+    }
+
     public function cariById($idMahasiswa)
     {
         $sql = 'SELECT id_mahasiswa, nim, nama, program_studi, id_instansi
