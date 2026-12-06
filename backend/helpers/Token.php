@@ -27,7 +27,7 @@ class Token
     }
 
     /** Memverifikasi JWT HS256 dan memastikan token berasal dari peran yang diminta. */
-    public static function requireIdentity($expectedRole)
+    public static function requireIdentity($expectedRoles)
     {
         $token = self::requireBearerToken();
         $parts = explode('.', $token);
@@ -68,16 +68,34 @@ class Token
             Response::json(false, 'Token sudah kedaluwarsa.', null, 401);
         }
 
-        $role = isset($claims['role']) ? $claims['role'] : (isset($claims['peran']) ? $claims['peran'] : null);
-        if ($role !== $expectedRole) {
+        $role = self::role($claims);
+        $allowedRoles = is_array($expectedRoles) ? $expectedRoles : [$expectedRoles];
+        if (!in_array($role, $allowedRoles, true)) {
             Response::json(false, 'Peran tidak sesuai.', null, 403);
         }
 
-        if (!isset($claims['idInstansi']) || filter_var($claims['idInstansi'], FILTER_VALIDATE_INT) === false || (int) $claims['idInstansi'] < 1) {
-            Response::json(false, 'Identitas instansi pada token tidak valid.', null, 401);
+        $claimName = $role === 'instansi' ? 'idInstansi' : ($role === 'pembimbing' ? 'idPembimbing' : null);
+        if ($claimName === null || !isset($claims[$claimName]) || !is_int($claims[$claimName]) || $claims[$claimName] < 1) {
+            Response::json(false, 'Identitas pengguna pada token tidak valid.', null, 401);
         }
 
         return $claims;
+    }
+
+    /** Mengambil peran dari claims JWT yang sudah diverifikasi. */
+    public static function role($claims)
+    {
+        return isset($claims['role']) ? $claims['role'] : (isset($claims['peran']) ? $claims['peran'] : null);
+    }
+
+    /** Mengambil ID pengguna dari claim yang sesuai dengan perannya. */
+    public static function idPengguna($claims)
+    {
+        $role = self::role($claims);
+        $claimName = $role === 'instansi' ? 'idInstansi' : ($role === 'pembimbing' ? 'idPembimbing' : null);
+        return $claimName !== null && isset($claims[$claimName]) && is_int($claims[$claimName]) && $claims[$claimName] >= 1
+            ? $claims[$claimName]
+            : null;
     }
 
     private static function base64UrlDecode($value)
