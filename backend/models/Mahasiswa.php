@@ -4,11 +4,13 @@ class Mahasiswa
 {
     private $db;
     private $idMahasiswa;
+    private $jenisPenilai;
 
-    public function __construct(PDO $db, $idMahasiswa = null)
+    public function __construct(PDO $db, $idMahasiswa = null, $jenisPenilai = null)
     {
         $this->db = $db;
         $this->idMahasiswa = $idMahasiswa === null ? null : (int) $idMahasiswa;
+        $this->jenisPenilai = $jenisPenilai;
     }
 
     public function getDaftarByInstansi($idInstansi)
@@ -36,6 +38,18 @@ class Mahasiswa
         $statement->execute();
 
         return array_map([$this, 'toApiData'], $statement->fetchAll());
+    }
+
+    public function getDaftarPeserta($idPenilai)
+    {
+        if ($this->jenisPenilai === 'pembimbing') {
+            return $this->getDaftarByPembimbing($idPenilai);
+        }
+        if ($this->jenisPenilai === 'instansi') {
+            return $this->getDaftarByInstansi($idPenilai);
+        }
+
+        return [];
     }
 
     public function terdaftarByPembimbing($idMahasiswa, $idPembimbing)
