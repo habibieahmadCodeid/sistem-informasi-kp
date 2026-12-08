@@ -1,6 +1,6 @@
 <?php
 $pageTitle = "Penilaian";
-$activeMenu = "penilaan";
+$activeMenu = "penilaian";
 
 include "../config/page-layout.php";
 ?>
