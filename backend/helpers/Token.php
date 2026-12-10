@@ -74,7 +74,7 @@ class Token
             Response::json(false, 'Peran tidak sesuai.', null, 403);
         }
 
-        $claimName = $role === 'instansi' ? 'idInstansi' : ($role === 'pembimbing' ? 'idPembimbing' : null);
+        $claimName = $role === 'instansi' ? 'idInstansi' : ($role === 'pembimbing' ? 'idPembimbing' : ($role === 'penguji' ? 'idPenguji' : null)); // DITAMBAH: cabang penguji
         if ($claimName === null || !isset($claims[$claimName]) || !is_int($claims[$claimName]) || $claims[$claimName] < 1) {
             Response::json(false, 'Identitas pengguna pada token tidak valid.', null, 401);
         }
@@ -92,7 +92,7 @@ class Token
     public static function idPengguna($claims)
     {
         $role = self::role($claims);
-        $claimName = $role === 'instansi' ? 'idInstansi' : ($role === 'pembimbing' ? 'idPembimbing' : null);
+        $claimName = $role === 'instansi' ? 'idInstansi' : ($role === 'pembimbing' ? 'idPembimbing' : ($role === 'penguji' ? 'idPenguji' : null)); // DITAMBAH: cabang penguji
         return $claimName !== null && isset($claims[$claimName]) && is_int($claims[$claimName]) && $claims[$claimName] >= 1
             ? $claims[$claimName]
             : null;
