@@ -14,6 +14,7 @@ $menus = [
     ["Penerimaan KP", "pages/penerimaan.php", "penerimaan", "🏢"],
     ["Kegiatan Harian", "pages/kegiatan.php", "kegiatan", "📅"],
     ["Bimbingan", "pages/bimbingan.php", "bimbingan", "👨‍🏫"],
+    ["Tugas", "pages/tugas.php", "tugas", "📝"],
     ["Pemantauan", "pages/pemantauan.php", "pemantauan", "📊"],
     ["Penilaian", "pages/penilaian.php", "penilaian", "⭐"],
     ["Sidang KP", "pages/sidang.php", "sidang", "🎓"],
