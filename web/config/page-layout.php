@@ -11,6 +11,8 @@ $basePath = (strpos($_SERVER['SCRIPT_NAME'], '/pages/') !== false)
 $menus = [
     ["Dashboard", "dashboard.php", "dashboard", "▦"],
     ["Pengajuan KP", "pages/pengajuan.php", "pengajuan", "📄"],
+    ["Informasi KP", "pages/informasi.php", "informasi", "📢"],
+    ["Penetapan DP", "pages/penetapanDP.php", "penetapanDP", "👨‍🏫"],
     ["Penerimaan KP", "pages/penerimaan.php", "penerimaan", "🏢"],
     ["Kegiatan Harian", "pages/kegiatan.php", "kegiatan", "📅"],
     ["Bimbingan", "pages/bimbingan.php", "bimbingan", "👨‍🏫"],

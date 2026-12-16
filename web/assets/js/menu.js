@@ -5,8 +5,12 @@
         { judul: 'Laporan', url: 'laporan/index.html', peran: ['pembimbing'] },
         { judul: 'Penilaian', url: 'penilaian/index.html', peran: ['pembimbing', 'instansi'] },
         { judul: 'Pelaksanaan', url: 'pelaksanaan/index.html', peran: ['instansi'] },
-        { judul: 'Kerja Sama', url: 'kerjasama/index.html', peran: ['instansi'] }
+        { judul: 'Kerja Sama', url: 'kerjasama/index.html', peran: ['instansi'] },
+        { judul: 'Informasi KP', url: 'informasi/index.html', peran: ['koordinator'] },
+        { judul: 'Pengajuan KP', url: 'pengajuan/index.html', peran: ['koordinator'] },
+        { judul: 'Dosen Pembimbing', url: 'penetapandp/index.html', peran: ['koordinator'] }
     ];
+    
     $(function () {
         const nav = $('#navigasi-modul');
         if (!nav.length) return;
