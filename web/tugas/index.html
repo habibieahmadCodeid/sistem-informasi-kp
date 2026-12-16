@@ -1,6 +1,154 @@
-﻿<!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tugas - Sistem KP</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"></head>
+﻿
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tugas - Sistem KP</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
 <body data-judul="Tugas" class="bg-light">
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary"><div class="container"><a class="navbar-brand" href="/web/">Sistem KP</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-utama" aria-label="Buka navigasi"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="menu-utama"><div id="navigasi-modul"></div><button id="tombol-keluar" class="btn btn-outline-light btn-sm" type="button">Keluar</button></div></div></nav>
-<main class="container py-4"><h1 id="judul-halaman" class="h3"></h1><div id="pesan-global" class="alert d-none" role="alert"></div><section class="card"><div class="card-body"><p class="mb-0">Kerangka modul Tugas. <!-- TODO: implementasikan alur sesuai spesifikasi use case. --></p></div></section></main>
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="../assets/js/config.js"></script><script src="../assets/js/auth.js"></script><script src="../assets/js/api.js"></script><script src="../assets/js/menu.js"></script><script src="../assets/js/layout.js"></script><script src="tugas.js"></script></body></html>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/web/">Sistem KP</a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu-utama"
+                aria-label="Buka navigasi">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu-utama">
+                <div id="navigasi-modul"></div>
+                <button id="tombol-keluar" class="btn btn-outline-light btn-sm" type="button">
+                    Keluar
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4">
+
+        <h1 id="judul-halaman" class="h3 mb-4"></h1>
+
+        <div id="pesan-global" class="alert d-none" role="alert"></div>
+
+        <!-- Daftar Mahasiswa -->
+        <section class="card shadow-sm">
+            <div class="card-body">
+
+                <h5 class="card-title mb-3">Daftar Mahasiswa</h5>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped table-hover">
+                        <thead class="table-primary">
+                            <tr>
+                                <th>No</th>
+                                <th>NIM</th>
+                                <th>Nama Mahasiswa</th>
+                                <th>Program Studi</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="baris-mahasiswa">
+                            <tr>
+                                <td colspan="5" class="text-center">
+                                    Memuat data mahasiswa...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Detail Mahasiswa dan Form Tugas -->
+                <div id="detail-mahasiswa" class="mt-4 d-none">
+
+                    <hr>
+                    <h5 class="mb-3">Detail Mahasiswa</h5>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <tr>
+                                <th style="width: 180px;">NIM</th>
+                                <td id="detail-nim">-</td>
+                            </tr>
+                            <tr>
+                                <th>Nama Mahasiswa</th>
+                                <td id="detail-nama">-</td>
+                            </tr>
+                            <tr>
+                                <th>Program Studi</th>
+                                <td id="detail-prodi">-</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <hr>
+                    <h5 class="mb-3">Tambah Tugas</h5>
+
+                    <form id="form-tugas">
+
+                        <div class="mb-3">
+                            <label for="judulTugas" class="form-label">
+                                Judul Tugas
+                            </label>
+                            <input type="text" id="judulTugas"
+                                name="judulTugas" class="form-control"
+                                placeholder="Masukkan judul tugas" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="deskripsi" class="form-label">
+                                Deskripsi Tugas
+                            </label>
+                            <textarea id="deskripsi" name="deskripsi"
+                                class="form-control" rows="4"
+                                placeholder="Masukkan deskripsi tugas"
+                                required></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="tglDiberikan" class="form-label">
+                                Tanggal Diberikan
+                            </label>
+                            <input type="date" id="tglDiberikan"
+                                name="tglDiberikan" class="form-control"
+                                required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="tenggat" class="form-label">
+                                Tenggat Pengumpulan
+                            </label>
+                            <input type="date" id="tenggat"
+                                name="tenggat" class="form-control"
+                                required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            Simpan Tugas
+                        </button>
+
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/menu.js"></script>
+    <script src="../assets/js/layout.js"></script>
+    <script src="tugas.js"></script>
+
+</body>
+</html>
