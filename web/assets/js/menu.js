@@ -1,6 +1,7 @@
 (function (global, $) {
     global.DAFTAR_MENU = [
         { judul: 'Bimbingan', url: 'bimbingan/index.html', peran: ['pembimbing'] },
+        { judul: 'Kunjungan', url: 'kunjungan/index.html', peran: ['pembimbing'] },
         { judul: 'Tugas', url: 'tugas/index.html', peran: ['instansi', 'pembimbing'] },
         { judul: 'Laporan', url: 'laporan/index.html', peran: ['pembimbing'] },
         { judul: 'Penilaian', url: 'penilaian/index.html', peran: ['pembimbing', 'instansi'] },
