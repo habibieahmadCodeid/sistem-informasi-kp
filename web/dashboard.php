@@ -140,6 +140,17 @@ ob_start();
                 <h4>Laporan KP</h4>
                 <p>Dokumen mahasiswa</p>
             </a>
+
+            <a href="pages/informasi.php" class="quick-item">
+                <span>📢</span>
+                <h4>Informasi KP</h4>
+                <p>Kelola informasi</p>
+            </a>
+            <a href="pages/penetapanDP.php" class="quick-item">
+                <span>👨‍🏫</span>
+                <h4>Dosen Pembimbing</h4>
+                <p>Tetapkan DP</p>
+            </a>
         </div>
     </section>
 
